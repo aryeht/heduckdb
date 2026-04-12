@@ -4,7 +4,7 @@
 - [x] Task: Set up a basic DuckDB extension template. [d729e9d]
 - [x] Task: Integrate Microsoft SEAL via CMake FetchContent. [cecd91d]
 - [x] Task: Integrate OpenFHE via CMake FetchContent. [2159c53]
-- [ ] Task: Conductor - User Manual Verification 'Environment and Library Integration' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Environment and Library Integration' (Protocol in workflow.md) [86feff5]
 
 ## Phase 2: Define `HE_INT` Type and BGV Context
 - [ ] Task: Implement the BGV scheme configuration in the extension.
