@@ -6,7 +6,7 @@
 - [x] Task: Integrate OpenFHE via CMake FetchContent. [2159c53]
 - [x] Task: Conductor - User Manual Verification 'Environment and Library Integration' (Protocol in workflow.md) [86feff5]
 
-## Phase 2: Define `HE_INT` Type and BGV Context
+## Phase 2: Define `HE_INT` Type and BGV Context [checkpoint: 1f67784]
 - [x] Task: Implement the BGV scheme configuration in the extension. [8427688]
 - [x] Task: Define the `HE_INT` type using DuckDB's custom type system. [9e81948]
 - [x] Task: Implement a placeholder function for data encryption/decryption (for testing). [d89be03]
