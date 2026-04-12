@@ -13,10 +13,10 @@
 - [x] Task: Conductor - User Manual Verification 'Define HE_INT Type and BGV Context' (Protocol in workflow.md) [7fc0f8b]
 
 ## Phase 3: Implement Vectorized Homomorphic Addition
-- [ ] Task: Write tests for vectorized addition on `HE_INT`.
-- [ ] Task: Implement the homomorphic addition kernel for `HE_INT`.
-- [ ] Task: Integrate the addition kernel into DuckDB's function registry.
-- [ ] Task: Conductor - User Manual Verification 'Implement Vectorized Homomorphic Addition' (Protocol in workflow.md)
+- [x] Task: Write tests for vectorized addition on `HE_INT`.
+- [x] Task: Implement the homomorphic addition kernel for `HE_INT`. [3c59c2c]
+- [x] Task: Integrate the addition kernel into DuckDB's function registry. [3c59c2c]
+- [~] Task: Conductor - User Manual Verification 'Implement Vectorized Homomorphic Addition' (Protocol in workflow.md)
 
 ## Phase 4: Comparative Feasibility Report
 - [ ] Task: Run performance benchmarks for SEAL vs. OpenFHE.
