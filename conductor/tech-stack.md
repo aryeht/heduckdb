@@ -7,8 +7,8 @@
 - **Build System:** **CMake**
 
 ## Homomorphic Encryption Libraries
-- **Microsoft SEAL:** Evaluated for its ease of use and performance on BFV/CKKS.
-- **OpenFHE:** Evaluated for its comprehensive set of FHE schemes and advanced features (e.g., BGV).
+- **Microsoft SEAL:** Successfully integrated and evaluated for its ease of use and stability.
+- **OpenFHE:** Successfully integrated and evaluated for its comprehensive set of FHE schemes (BGV).
 - **Integration Approach:** **CMake FetchContent** will be used to automatically download and build the selected HE library (SEAL/OpenFHE) during the project's build process to ensure a self-contained and reproducible environment.
 
 ## FHE Schemes & Operations

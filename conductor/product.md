@@ -16,7 +16,7 @@ DuckDB with Homomorphic Encryption support using SEAL or OpenFHE, integrated int
 - **Library Agnostic Foundation:** Build a flexible architecture that can leverage powerful HE libraries like SEAL or OpenFHE.
 
 ## Key Features
-- **Encrypted Numeric Types:** Introduction of specialized types (e.g., `HE_INT`, `HE_FLOAT`) that support homomorphic arithmetic.
+- **Encrypted Numeric Types:** Introduction of specialized types (starting with `HE_INT`) that support homomorphic arithmetic.
 - **Custom DuckDB Extension:** A dedicated extension to bridge DuckDB with homomorphic encryption libraries (SEAL/OpenFHE).
 - **Vectorized Homomorphic Kernels:** Implementation of homomorphic operations optimized for DuckDB's vectorized processing.
 
@@ -25,5 +25,5 @@ DuckDB with Homomorphic Encryption support using SEAL or OpenFHE, integrated int
 - **Database Core:** **DuckDB**'s vectorized execution engine will be the primary target for integration.
 
 ## Prioritized Operations
-- **Basic Arithmetic:** Addition, Subtraction, and Multiplication on encrypted numeric types.
+- **Basic Arithmetic:** Vectorized Addition (implemented), Subtraction, and Multiplication on encrypted numeric types.
 - **Aggregations:** Support for common aggregate functions such as `SUM` and `AVG` on encrypted columns.
