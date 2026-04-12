@@ -57,6 +57,100 @@ static void HEAdditionFunction(DataChunk &args, ExpressionState &state, Vector &
     });
 }
 
+struct HESumState {
+    int64_t value;
+    bool isset;
+};
+
+static void HESumInitialize(const AggregateFunction &function, data_ptr_t state_ptr) {
+    auto &state = *((HESumState *)state_ptr);
+    state.value = 0;
+    state.isset = false;
+}
+
+static void HESumUpdate(Vector inputs[], AggregateInputData &aggr_input_data, idx_t input_count, Vector &state_vector, idx_t count) {
+    auto &input = inputs[0];
+    UnifiedVectorFormat input_data;
+    input.ToUnifiedFormat(count, input_data);
+
+    UnifiedVectorFormat state_data;
+    state_vector.ToUnifiedFormat(count, state_data);
+
+    auto inputs_ptr = (string_t *)input_data.data;
+    auto states_ptr = (HESumState **)state_data.data;
+
+    for (idx_t i = 0; i < count; i++) {
+        auto input_idx = input_data.sel->get_index(i);
+        if (!input_data.validity.RowIsValid(input_idx)) {
+            continue;
+        }
+        auto state_idx = state_data.sel->get_index(i);
+        auto &state = *states_ptr[state_idx];
+
+        if (inputs_ptr[input_idx].GetSize() != sizeof(int64_t)) {
+            throw InternalException("HE_INT blob size mismatch in he_sum update");
+        }
+        int64_t val = *((int64_t *)inputs_ptr[input_idx].GetData());
+        if (!state.isset) {
+            state.value = val;
+            state.isset = true;
+        } else {
+            // Homomorphic Addition placeholder
+            state.value += val;
+        }
+    }
+}
+
+static void HESumCombine(Vector &state_vector, Vector &combined_vector, AggregateInputData &aggr_input_data, idx_t count) {
+    UnifiedVectorFormat state_data;
+    state_vector.ToUnifiedFormat(count, state_data);
+
+    UnifiedVectorFormat combined_data;
+    combined_vector.ToUnifiedFormat(count, combined_data);
+
+    auto states_ptr = (HESumState **)state_data.data;
+    auto combined_ptr = (HESumState **)combined_data.data;
+
+    for (idx_t i = 0; i < count; i++) {
+        auto state_idx = state_data.sel->get_index(i);
+        auto combined_idx = combined_data.sel->get_index(i);
+        auto &state = *states_ptr[state_idx];
+        auto &combined = *combined_ptr[combined_idx];
+
+        if (!state.isset) {
+            continue;
+        }
+        if (!combined.isset) {
+            combined.value = state.value;
+            combined.isset = true;
+        } else {
+            // Homomorphic Addition placeholder
+            combined.value += state.value;
+        }
+    }
+}
+
+static void HESumFinalize(Vector &state_vector, AggregateInputData &aggr_input_data, Vector &result, idx_t count, idx_t offset) {
+    UnifiedVectorFormat state_data;
+    state_vector.ToUnifiedFormat(count, state_data);
+    auto states_ptr = (HESumState **)state_data.data;
+
+    auto result_data = FlatVector::GetData<string_t>(result);
+    auto &result_validity = FlatVector::Validity(result);
+
+    for (idx_t i = 0; i < count; i++) {
+        auto state_idx = state_data.sel->get_index(i);
+        auto &state = *states_ptr[state_idx];
+        auto result_idx = i + offset;
+
+        if (!state.isset) {
+            result_validity.SetInvalid(result_idx);
+        } else {
+            result_data[result_idx] = StringVector::AddString(result, (const char *)&state.value, sizeof(int64_t));
+        }
+    }
+}
+
 void DuckDBHEExtension::Load(DuckDB &db) {
     auto version_func = ScalarFunction("duckdb_he_version", {}, LogicalType::VARCHAR, DuckDBHEVersionFunction);
     ExtensionUtil::RegisterFunction(*db.instance, version_func);
@@ -77,6 +171,14 @@ void DuckDBHEExtension::Load(DuckDB &db) {
     // Register homomorphic addition (+)
     auto add_func = ScalarFunction("+", {he_int_type, he_int_type}, he_int_type, HEAdditionFunction);
     ExtensionUtil::AddFunctionOverload(*db.instance, add_func);
+
+    // Register he_sum aggregate function
+    auto he_sum = AggregateFunction("he_sum", {he_int_type}, he_int_type,
+                                    AggregateFunction::StateSize<HESumState>,
+                                    HESumInitialize,
+                                    HESumUpdate, HESumCombine, HESumFinalize,
+                                    FunctionNullHandling::DEFAULT_NULL_HANDLING);
+    ExtensionUtil::RegisterFunction(*db.instance, he_sum);
 }
 
 std::string DuckDBHEExtension::Name() {
