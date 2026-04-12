@@ -6,13 +6,19 @@
 #include "duckdb/main/extension_util.hpp"
 #include "duckdb/function/scalar_function.hpp"
 
+#include "seal/seal.h"
+
 namespace duckdb {
 
 static void DuckDBHEVersionFunction(DataChunk &args, ExpressionState &state, Vector &result) {
     auto &version_vector = result;
     version_vector.SetVectorType(VectorType::CONSTANT_VECTOR);
     auto data = ConstantVector::GetData<string_t>(version_vector);
-    data[0] = StringVector::AddString(version_vector, "v0.0.1-poc");
+    
+    // Minimal SEAL usage to verify linking
+    seal::EncryptionParameters parms(seal::scheme_type::bgv);
+    
+    data[0] = StringVector::AddString(version_vector, "v0.0.1-poc (SEAL integrated)");
 }
 
 void DuckDBHEExtension::Load(DuckDB &db) {
