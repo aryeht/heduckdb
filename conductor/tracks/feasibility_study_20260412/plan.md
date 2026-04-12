@@ -2,7 +2,7 @@
 
 ## Phase 1: Environment and Library Integration
 - [x] Task: Set up a basic DuckDB extension template. [d729e9d]
-- [ ] Task: Integrate Microsoft SEAL via CMake FetchContent.
+- [x] Task: Integrate Microsoft SEAL via CMake FetchContent. [cecd91d]
 - [ ] Task: Integrate OpenFHE via CMake FetchContent.
 - [ ] Task: Conductor - User Manual Verification 'Environment and Library Integration' (Protocol in workflow.md)
 
