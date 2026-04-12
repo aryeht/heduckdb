@@ -1,15 +1,15 @@
 # Implementation Plan - Privacy-Preserving Analytics: Homomorphic Aggregations (SUM)
 
 ## Phase 1: Foundation and State Definition
-- [ ] Task: Define the `HESumState` structure for intermediate aggregation.
-- [ ] Task: Implement the `initialize` and `finalize` methods for `he_sum`.
-- [ ] Task: Write failing tests for basic `he_sum` aggregation.
+- [x] Task: Define the `HESumState` structure for intermediate aggregation. [fd23aae]
+- [x] Task: Implement the `initialize` and `finalize` methods for `he_sum`. [fd23aae]
+- [x] Task: Write failing tests for basic `he_sum` aggregation. [fd23aae]
 
 ## Phase 2: Implement Aggregate Logic
-- [ ] Task: Implement the `update` method using the vectorized addition kernel.
-- [ ] Task: Implement the `combine` method for parallel aggregation support.
-- [ ] Task: Integrate `he_sum` into DuckDB's function registry.
-- [ ] Task: Conductor - User Manual Verification 'Homomorphic Aggregations (SUM)' (Protocol in workflow.md)
+- [x] Task: Implement the `update` method using the vectorized addition kernel. [fd23aae]
+- [x] Task: Implement the `combine` method for parallel aggregation support. [fd23aae]
+- [x] Task: Integrate `he_sum` into DuckDB's function registry. [fd23aae]
+- [~] Task: Conductor - User Manual Verification 'Homomorphic Aggregations (SUM)' (Protocol in workflow.md)
 
 ## Phase 3: Advanced Verification
 - [ ] Task: Verify `he_sum` with `GROUP BY` clauses.
