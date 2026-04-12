@@ -24,6 +24,25 @@ static void DuckDBHEVersionFunction(DataChunk &args, ExpressionState &state, Vec
     data[0] = StringVector::AddString(version_vector, version);
 }
 
+static void HEEncryptFunction(DataChunk &args, ExpressionState &state, Vector &result) {
+    auto &input = args.data[0];
+    UnaryExecutor::Execute<int64_t, string_t>(input, result, args.size(), [&](int64_t val) {
+        // Placeholder: store as raw binary integer
+        return StringVector::AddString(result, (const char *)&val, sizeof(int64_t));
+    });
+}
+
+static void HEDecryptFunction(DataChunk &args, ExpressionState &state, Vector &result) {
+    auto &input = args.data[0];
+    UnaryExecutor::Execute<string_t, int64_t>(input, result, args.size(), [&](string_t blob) {
+        // Placeholder: read from raw binary integer
+        if (blob.GetSize() != sizeof(int64_t)) {
+            throw InternalException("HE_INT blob size mismatch");
+        }
+        return *((int64_t *)blob.GetData());
+    });
+}
+
 void DuckDBHEExtension::Load(DuckDB &db) {
     auto version_func = ScalarFunction("duckdb_he_version", {}, LogicalType::VARCHAR, DuckDBHEVersionFunction);
     ExtensionUtil::RegisterFunction(*db.instance, version_func);
@@ -33,6 +52,13 @@ void DuckDBHEExtension::Load(DuckDB &db) {
     LogicalType he_int_type(LogicalTypeId::BLOB);
     he_int_type.SetAlias("HE_INT");
     ExtensionUtil::RegisterType(*db.instance, "HE_INT", he_int_type);
+
+    // Register he_encrypt and he_decrypt
+    auto encrypt_func = ScalarFunction("he_encrypt", {LogicalType::BIGINT}, he_int_type, HEEncryptFunction);
+    ExtensionUtil::RegisterFunction(*db.instance, encrypt_func);
+
+    auto decrypt_func = ScalarFunction("he_decrypt", {he_int_type}, LogicalType::BIGINT, HEDecryptFunction);
+    ExtensionUtil::RegisterFunction(*db.instance, decrypt_func);
 }
 
 std::string DuckDBHEExtension::Name() {

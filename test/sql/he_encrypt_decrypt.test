@@ -1,0 +1,31 @@
+# name: test/sql/he_encrypt_decrypt.test
+# description: Test placeholder encryption and decryption for HE_INT
+# group: [he]
+
+# Load the extension
+statement ok
+load 'build/duckdb_he.duckdb_extension';
+
+# Encrypt an integer
+query I
+SELECT typeof(he_encrypt(42));
+----
+HE_INT
+
+# Roundtrip encryption and decryption
+query I
+SELECT he_decrypt(he_encrypt(42));
+----
+42
+
+# Encrypt and decrypt a column
+statement ok
+CREATE TABLE secret_data AS SELECT i, he_encrypt(i) as encrypted_i FROM range(1, 5) t(i);
+
+query II
+SELECT i, he_decrypt(encrypted_i) FROM secret_data;
+----
+1	1
+2	2
+3	3
+4	4
