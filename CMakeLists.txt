@@ -36,11 +36,14 @@ FetchContent_Declare(
 set(BUILD_UNITTESTS OFF CACHE INTERNAL "")
 set(BUILD_EXAMPLES OFF CACHE INTERNAL "")
 set(BUILD_BENCHMARKS OFF CACHE INTERNAL "")
+set(BUILD_STATIC ON CACHE INTERNAL "")
+set(BUILD_SHARED OFF CACHE INTERNAL "")
+set(WITH_OPENMP OFF CACHE INTERNAL "")
 
 FetchContent_Declare(
   openfhe
   GIT_REPOSITORY https://github.com/openfheorg/openfhe-development.git
-  GIT_TAG v1.2.0 # Using a slightly older stable version if v1.5.1 is too new/heavy, or stick to v1.2.0 as I initially thought.
+  GIT_TAG v1.2.0
 )
 
 FetchContent_MakeAvailable(duckdb seal openfhe)
@@ -60,15 +63,16 @@ endif()
 set(EXTENSION_NAME "duckdb_he")
 set(EXTENSION_SOURCES 
     src/duckdb_he_extension.cpp
+    src/he_context.cpp
 )
 
 add_library(${EXTENSION_NAME}_static STATIC ${EXTENSION_SOURCES})
 target_include_directories(${EXTENSION_NAME}_static PUBLIC src/include ${OPENFHE_INCLUDE_DIRS})
-target_link_libraries(${EXTENSION_NAME}_static PRIVATE duckdb_static SEAL::seal OPENFHEpke OPENFHEcore)
+target_link_libraries(${EXTENSION_NAME}_static PRIVATE duckdb_static SEAL::seal OPENFHEpke_static OPENFHEcore_static)
 
 # Create the loadable extension
 add_library(${EXTENSION_NAME} MODULE ${EXTENSION_SOURCES})
 target_include_directories(${EXTENSION_NAME} PUBLIC src/include ${OPENFHE_INCLUDE_DIRS})
-target_link_libraries(${EXTENSION_NAME} PRIVATE duckdb_static SEAL::seal OPENFHEpke OPENFHEcore)
+target_link_libraries(${EXTENSION_NAME} PRIVATE duckdb_static SEAL::seal OPENFHEpke_static OPENFHEcore_static)
 set_target_properties(${EXTENSION_NAME} PROPERTIES PREFIX "")
 set_target_properties(${EXTENSION_NAME} PROPERTIES SUFFIX ".duckdb_extension")

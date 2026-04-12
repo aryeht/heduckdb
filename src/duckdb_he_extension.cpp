@@ -6,8 +6,7 @@
 #include "duckdb/main/extension_util.hpp"
 #include "duckdb/function/scalar_function.hpp"
 
-#include "seal/seal.h"
-#include "openfhe.h"
+#include "he_context.hpp"
 
 namespace duckdb {
 
@@ -16,13 +15,13 @@ static void DuckDBHEVersionFunction(DataChunk &args, ExpressionState &state, Vec
     version_vector.SetVectorType(VectorType::CONSTANT_VECTOR);
     auto data = ConstantVector::GetData<string_t>(version_vector);
     
-    // Minimal SEAL usage to verify linking
-    seal::EncryptionParameters parms(seal::scheme_type::bgv);
+    auto seal_ctx = HEContext::Create(HELibrary::SEAL);
+    auto openfhe_ctx = HEContext::Create(HELibrary::OPENFHE);
     
-    // Minimal OpenFHE usage to verify linking
-    lbcrypto::CryptoContext<lbcrypto::DCRTPoly> cc;
+    std::string version = "v0.0.1-poc (";
+    version += seal_ctx->GetLibraryName() + " & " + openfhe_ctx->GetLibraryName() + " initialized)";
     
-    data[0] = StringVector::AddString(version_vector, "v0.0.1-poc (SEAL & OpenFHE integrated)");
+    data[0] = StringVector::AddString(version_vector, version);
 }
 
 void DuckDBHEExtension::Load(DuckDB &db) {
