@@ -1,0 +1,7 @@
+# name: test/sql/load_he_extension.test
+# description: Load the DuckDB HE extension
+# group: [duckdb_he]
+
+# Load the extension
+statement ok
+LOAD 'build/duckdb_he.duckdb_extension';
