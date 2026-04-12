@@ -32,7 +32,30 @@ FetchContent_Declare(
   GIT_TAG v4.1.2
 )
 
-FetchContent_MakeAvailable(duckdb seal)
+# Fetch OpenFHE
+set(BUILD_UNITTESTS OFF CACHE INTERNAL "")
+set(BUILD_EXAMPLES OFF CACHE INTERNAL "")
+set(BUILD_BENCHMARKS OFF CACHE INTERNAL "")
+
+FetchContent_Declare(
+  openfhe
+  GIT_REPOSITORY https://github.com/openfheorg/openfhe-development.git
+  GIT_TAG v1.2.0 # Using a slightly older stable version if v1.5.1 is too new/heavy, or stick to v1.2.0 as I initially thought.
+)
+
+FetchContent_MakeAvailable(duckdb seal openfhe)
+
+# Explicitly add OpenFHE include directories if targets are not found or misconfigured
+FetchContent_GetProperties(openfhe)
+if(openfhe_POPULATED)
+    set(OPENFHE_INCLUDE_DIRS 
+        ${openfhe_SOURCE_DIR}/src/core/include
+        ${openfhe_SOURCE_DIR}/src/pke/include
+        ${openfhe_SOURCE_DIR}/src/binfhe/include
+        ${openfhe_BINARY_DIR}/src/core # for generated headers if any
+        ${openfhe_SOURCE_DIR}/third-party/cereal/include
+    )
+endif()
 
 set(EXTENSION_NAME "duckdb_he")
 set(EXTENSION_SOURCES 
@@ -40,12 +63,12 @@ set(EXTENSION_SOURCES
 )
 
 add_library(${EXTENSION_NAME}_static STATIC ${EXTENSION_SOURCES})
-target_include_directories(${EXTENSION_NAME}_static PUBLIC src/include)
-target_link_libraries(${EXTENSION_NAME}_static PRIVATE duckdb_static SEAL::seal)
+target_include_directories(${EXTENSION_NAME}_static PUBLIC src/include ${OPENFHE_INCLUDE_DIRS})
+target_link_libraries(${EXTENSION_NAME}_static PRIVATE duckdb_static SEAL::seal OPENFHEpke OPENFHEcore)
 
 # Create the loadable extension
 add_library(${EXTENSION_NAME} MODULE ${EXTENSION_SOURCES})
-target_include_directories(${EXTENSION_NAME} PUBLIC src/include)
-target_link_libraries(${EXTENSION_NAME} PRIVATE duckdb_static SEAL::seal)
+target_include_directories(${EXTENSION_NAME} PUBLIC src/include ${OPENFHE_INCLUDE_DIRS})
+target_link_libraries(${EXTENSION_NAME} PRIVATE duckdb_static SEAL::seal OPENFHEpke OPENFHEcore)
 set_target_properties(${EXTENSION_NAME} PROPERTIES PREFIX "")
 set_target_properties(${EXTENSION_NAME} PROPERTIES SUFFIX ".duckdb_extension")

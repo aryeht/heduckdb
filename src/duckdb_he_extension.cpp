@@ -7,6 +7,7 @@
 #include "duckdb/function/scalar_function.hpp"
 
 #include "seal/seal.h"
+#include "openfhe.h"
 
 namespace duckdb {
 
@@ -18,7 +19,10 @@ static void DuckDBHEVersionFunction(DataChunk &args, ExpressionState &state, Vec
     // Minimal SEAL usage to verify linking
     seal::EncryptionParameters parms(seal::scheme_type::bgv);
     
-    data[0] = StringVector::AddString(version_vector, "v0.0.1-poc (SEAL integrated)");
+    // Minimal OpenFHE usage to verify linking
+    lbcrypto::CryptoContext<lbcrypto::DCRTPoly> cc;
+    
+    data[0] = StringVector::AddString(version_vector, "v0.0.1-poc (SEAL & OpenFHE integrated)");
 }
 
 void DuckDBHEExtension::Load(DuckDB &db) {
