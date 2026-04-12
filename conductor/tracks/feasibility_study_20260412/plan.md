@@ -18,7 +18,7 @@
 - [x] Task: Integrate the addition kernel into DuckDB's function registry. [3c59c2c]
 - [x] Task: Conductor - User Manual Verification 'Implement Vectorized Homomorphic Addition' (Protocol in workflow.md) [3b3b0a3]
 
-## Phase 4: Comparative Feasibility Report
+## Phase 4: Comparative Feasibility Report [checkpoint: c78da95]
 - [x] Task: Run performance benchmarks for SEAL vs. OpenFHE. [e745232]
 - [x] Task: Document findings on ease of integration and library stability. [e745232]
 - [x] Task: Conductor - User Manual Verification 'Comparative Feasibility Report' (Protocol in workflow.md) [e745232]
