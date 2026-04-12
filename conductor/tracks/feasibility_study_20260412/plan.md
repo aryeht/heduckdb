@@ -1,7 +1,7 @@
 # Implementation Plan - Feasibility Study: Vectorized Homomorphic Addition
 
 ## Phase 1: Environment and Library Integration
-- [ ] Task: Set up a basic DuckDB extension template.
+- [x] Task: Set up a basic DuckDB extension template. [d729e9d]
 - [ ] Task: Integrate Microsoft SEAL via CMake FetchContent.
 - [ ] Task: Integrate OpenFHE via CMake FetchContent.
 - [ ] Task: Conductor - User Manual Verification 'Environment and Library Integration' (Protocol in workflow.md)
