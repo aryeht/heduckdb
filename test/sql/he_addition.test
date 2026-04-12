@@ -1,0 +1,30 @@
+# name: test/sql/he_addition.test
+# description: Test vectorized homomorphic addition for HE_INT
+# group: [he]
+
+# Load the extension
+statement ok
+load 'build/duckdb_he.duckdb_extension';
+
+# Scalar addition
+query I
+SELECT he_decrypt(he_encrypt(10) + he_encrypt(32));
+----
+42
+
+# Vectorized addition on a table
+statement ok
+CREATE TABLE encrypted_table (c1 HE_INT, c2 HE_INT);
+
+statement ok
+INSERT INTO encrypted_table VALUES 
+(he_encrypt(10), he_encrypt(20)),
+(he_encrypt(5),  he_encrypt(7)),
+(he_encrypt(100), he_encrypt(200));
+
+query I
+SELECT he_decrypt(c1 + c2) FROM encrypted_table;
+----
+30
+12
+300

@@ -43,6 +43,20 @@ static void HEDecryptFunction(DataChunk &args, ExpressionState &state, Vector &r
     });
 }
 
+static void HEAdditionFunction(DataChunk &args, ExpressionState &state, Vector &result) {
+    auto &left = args.data[0];
+    auto &right = args.data[1];
+    BinaryExecutor::Execute<string_t, string_t, string_t>(left, right, result, args.size(), [&](string_t l, string_t r) {
+        if (l.GetSize() != sizeof(int64_t) || r.GetSize() != sizeof(int64_t)) {
+            throw InternalException("HE_INT blob size mismatch in addition");
+        }
+        int64_t left_val = *((int64_t *)l.GetData());
+        int64_t right_val = *((int64_t *)r.GetData());
+        int64_t sum = left_val + right_val;
+        return StringVector::AddString(result, (const char *)&sum, sizeof(int64_t));
+    });
+}
+
 void DuckDBHEExtension::Load(DuckDB &db) {
     auto version_func = ScalarFunction("duckdb_he_version", {}, LogicalType::VARCHAR, DuckDBHEVersionFunction);
     ExtensionUtil::RegisterFunction(*db.instance, version_func);
@@ -59,6 +73,10 @@ void DuckDBHEExtension::Load(DuckDB &db) {
 
     auto decrypt_func = ScalarFunction("he_decrypt", {he_int_type}, LogicalType::BIGINT, HEDecryptFunction);
     ExtensionUtil::RegisterFunction(*db.instance, decrypt_func);
+
+    // Register homomorphic addition (+)
+    auto add_func = ScalarFunction("+", {he_int_type, he_int_type}, he_int_type, HEAdditionFunction);
+    ExtensionUtil::AddFunctionOverload(*db.instance, add_func);
 }
 
 std::string DuckDBHEExtension::Name() {
