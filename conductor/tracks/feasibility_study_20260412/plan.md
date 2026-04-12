@@ -9,7 +9,7 @@
 ## Phase 2: Define `HE_INT` Type and BGV Context
 - [x] Task: Implement the BGV scheme configuration in the extension. [8427688]
 - [x] Task: Define the `HE_INT` type using DuckDB's custom type system. [9e81948]
-- [ ] Task: Implement a placeholder function for data encryption/decryption (for testing).
+- [x] Task: Implement a placeholder function for data encryption/decryption (for testing). [d89be03]
 - [ ] Task: Conductor - User Manual Verification 'Define HE_INT Type and BGV Context' (Protocol in workflow.md)
 
 ## Phase 3: Implement Vectorized Homomorphic Addition
