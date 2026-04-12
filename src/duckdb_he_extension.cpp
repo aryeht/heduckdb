@@ -27,6 +27,12 @@ static void DuckDBHEVersionFunction(DataChunk &args, ExpressionState &state, Vec
 void DuckDBHEExtension::Load(DuckDB &db) {
     auto version_func = ScalarFunction("duckdb_he_version", {}, LogicalType::VARCHAR, DuckDBHEVersionFunction);
     ExtensionUtil::RegisterFunction(*db.instance, version_func);
+
+    // Define the HE_INT type as a binary type
+    // This allows it to store encrypted ciphertext blobs
+    LogicalType he_int_type(LogicalTypeId::BLOB);
+    he_int_type.SetAlias("HE_INT");
+    ExtensionUtil::RegisterType(*db.instance, "HE_INT", he_int_type);
 }
 
 std::string DuckDBHEExtension::Name() {

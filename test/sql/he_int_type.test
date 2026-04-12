@@ -1,0 +1,23 @@
+# name: test/sql/he_int_type.test
+# description: Test defining and using the HE_INT type
+# group: [he]
+
+# Before we load the extension, the type should not exist
+statement error
+CREATE TABLE test_he (col1 HE_INT);
+----
+Catalog Error: Type with name HE_INT does not exist!
+
+# Load the extension
+statement ok
+load 'build/duckdb_he.duckdb_extension';
+
+# Now we should be able to use the HE_INT type
+statement ok
+CREATE TABLE test_he (col1 HE_INT);
+
+# Check the table schema
+query II
+SELECT column_name, data_type FROM duckdb_columns WHERE table_name='test_he';
+----
+col1	HE_INT
