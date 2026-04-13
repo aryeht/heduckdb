@@ -1,0 +1,24 @@
+# Build directory
+build/
+
+# Object and library files
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+
+# DuckDB extension artifacts
+*.duckdb_extension
+*.duckdb_extension.bak
+
+# Temporary and editor files
+.DS_Store
+*~
+*.swp
+.vscode/
+.idea/
+
+# Conductor temporary files
+.gemini/tmp/
