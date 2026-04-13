@@ -1,8 +1,0 @@
-{
-"track_id": "feasibility_study_20260412",
-"type": "feature",
-"status": "new",
-"created_at": "2026-04-12T10:00:00Z",
-"updated_at": "2026-04-12T10:00:00Z",
-"description": "Feasibility Study: Vectorized Homomorphic Addition for HE_INT using BGV Scheme (SEAL and OpenFHE)"
-}
