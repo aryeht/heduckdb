@@ -12,6 +12,6 @@
 - [x] Task: Conductor - User Manual Verification 'Homomorphic Aggregations (SUM)' (Protocol in workflow.md) [e480bfe]
 
 ## Phase 3: Advanced Verification
-- [ ] Task: Verify `he_sum` with `GROUP BY` clauses.
-- [ ] Task: Final performance smoke test for aggregations.
-- [ ] Task: Conductor - User Manual Verification 'Advanced Aggregation Verification' (Protocol in workflow.md)
+- [x] Task: Verify `he_sum` with `GROUP BY` clauses. [230638f]
+- [x] Task: Final performance smoke test for aggregations. [230638f]
+- [x] Task: Conductor - User Manual Verification 'Advanced Aggregation Verification' (Protocol in workflow.md) [230638f]
