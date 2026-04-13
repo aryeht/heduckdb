@@ -5,7 +5,7 @@
 - [x] Task: Implement the `initialize` and `finalize` methods for `he_sum`. [fd23aae]
 - [x] Task: Write failing tests for basic `he_sum` aggregation. [fd23aae]
 
-## Phase 2: Implement Aggregate Logic
+## Phase 2: Implement Aggregate Logic [checkpoint: 2670187]
 - [x] Task: Implement the `update` method using the vectorized addition kernel. [fd23aae]
 - [x] Task: Implement the `combine` method for parallel aggregation support. [fd23aae]
 - [x] Task: Integrate `he_sum` into DuckDB's function registry. [fd23aae]
