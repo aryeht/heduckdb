@@ -9,7 +9,7 @@
 - [x] Task: Implement the `update` method using the vectorized addition kernel. [fd23aae]
 - [x] Task: Implement the `combine` method for parallel aggregation support. [fd23aae]
 - [x] Task: Integrate `he_sum` into DuckDB's function registry. [fd23aae]
-- [~] Task: Conductor - User Manual Verification 'Homomorphic Aggregations (SUM)' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Homomorphic Aggregations (SUM)' (Protocol in workflow.md) [e480bfe]
 
 ## Phase 3: Advanced Verification
 - [ ] Task: Verify `he_sum` with `GROUP BY` clauses.
