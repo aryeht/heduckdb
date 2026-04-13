@@ -26,4 +26,4 @@ DuckDB with Homomorphic Encryption support using SEAL or OpenFHE, integrated int
 
 ## Prioritized Operations
 - **Basic Arithmetic:** Vectorized Addition (implemented), Subtraction, and Multiplication on encrypted numeric types.
-- **Aggregations:** Support for common aggregate functions such as `SUM` and `AVG` on encrypted columns.
+- **Aggregations:** Support for common aggregate functions (starting with `he_sum`) on encrypted columns.

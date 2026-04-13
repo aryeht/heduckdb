@@ -13,7 +13,7 @@
 
 ## FHE Schemes & Operations
 - **Primary Scheme:** **BGV (Brakerski-Gentry-Vaikuntanathan)** will be prioritized for its efficient integer arithmetic and suitability for DuckDB's workloads.
-- **Target Operations:** Arithmetic (Add, Sub, Mul) and aggregations (Sum, Avg) on encrypted numeric types.
+- **Target Operations:** Arithmetic (Add, Sub, Mul) and aggregations (he_sum (implemented), Avg) on encrypted numeric types.
 
 ## Development & Testing Tools
 - **Testing Framework:** **DuckDB's internal testing infrastructure** (e.g., `sqllogictest`) for SQL integration and custom C++ unit tests for homomorphic kernels.
