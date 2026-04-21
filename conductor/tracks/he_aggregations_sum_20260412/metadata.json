@@ -1,7 +1,0 @@
-{
-  "id": "he_aggregations_sum_20260412",
-  "name": "Privacy-Preserving Analytics: Homomorphic Aggregations (SUM)",
-  "description": "Implementing the he_sum aggregate function for HE_INT types to enable privacy-preserving summation.",
-  "created_at": "2026-04-12",
-  "status": "pending"
-}

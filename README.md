@@ -11,6 +11,11 @@ DuckDB with Homomorphic Encryption support using Microsoft SEAL and OpenFHE, int
 - **Vectorized Kernels:** Implemented a vectorized homomorphic addition kernel (`+` operator) for `HE_INT` columns.
 - **Feasibility Confirmed:** Demonstrated that both SEAL and OpenFHE can be seamlessly integrated into DuckDB extensions to enable privacy-preserving analytics.
 
+### 🏆 Privacy-Preserving Analytics: Homomorphic Aggregations (SUM) (April 2026)
+- **Aggregations:** Successfully implemented `he_sum` for `HE_INT` types.
+- **Grouped Execution:** Full support for `GROUP BY` clauses with encrypted numeric types.
+- **Parallel Aggregation:** Optimized for DuckDB's parallel execution engine using the `combine` method.
+
 ## Getting Started
 
 ### Build Instructions
@@ -36,14 +41,19 @@ LOAD 'build/duckdb_he.duckdb_extension';
 
 ```sql
 -- Create a table with encrypted types
-CREATE TABLE sensitive_data (id INTEGER, encrypted_value HE_INT);
+CREATE TABLE sensitive_data (region VARCHAR, encrypted_value HE_INT);
 
 -- Insert encrypted data (using placeholder encryption for PoC)
-INSERT INTO sensitive_data VALUES (1, he_encrypt(100)), (2, he_encrypt(200));
+INSERT INTO sensitive_data VALUES ('North', he_encrypt(100)), ('North', he_encrypt(200)), ('South', he_encrypt(50));
 
 -- Perform vectorized homomorphic addition
-SELECT id, he_decrypt(encrypted_value + he_encrypt(50)) as decrypted_sum
+SELECT region, he_decrypt(encrypted_value + he_encrypt(50)) as decrypted_value
 FROM sensitive_data;
+
+-- Perform homomorphic aggregation with GROUP BY
+SELECT region, he_decrypt(he_sum(encrypted_value)) as total
+FROM sensitive_data
+GROUP BY region;
 ```
 
 ## Technology Stack
